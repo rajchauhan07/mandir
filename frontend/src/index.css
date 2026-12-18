@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ivory text-ink font-sans leading-relaxed}
+h1,h2,h3{@apply font-serif}
+a:focus-visible,button:focus-visible{outline:3px solid #8B0000;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

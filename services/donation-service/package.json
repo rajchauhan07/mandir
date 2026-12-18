@@ -1,0 +1,1 @@
+{"name":"donation-service","type":"module","scripts":{"start":"node index.js","test":"node --test"},"dependencies":{"express":"^4.21.0","express-rate-limit":"^8.7.6"}}

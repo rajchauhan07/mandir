@@ -1,0 +1,1 @@
+{"name":"blog-service","type":"module","scripts":{"start":"node index.js"},"dependencies":{"express":"^4.21.0"}}

@@ -1,0 +1,23 @@
+services:
+  gateway: { build: ./gateway, environment: [DOCKER=1], ports: ["8080:8080"] }
+  frontend: { build: ./frontend, ports: ["3000:80"] }
+  auth-service: { build: ./services/auth-service }
+  user-service: { build: ./services/user-service }
+  temple-service: { build: ./services/temple-service }
+  booking-service: { build: ./services/booking-service }
+  donation-service:
+    build: ./services/donation-service
+    environment:
+      PORT: 4005
+      CASHFREE_ENVIRONMENT: ${CASHFREE_ENVIRONMENT:-sandbox}
+      CASHFREE_APP_ID: ${CASHFREE_APP_ID:-}
+      CASHFREE_SECRET_KEY: ${CASHFREE_SECRET_KEY:-}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:3000}
+      DONATION_ALLOWED_ORIGINS: ${DONATION_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+  event-service: { build: ./services/event-service }
+  gallery-service: { build: ./services/gallery-service }
+  blog-service: { build: ./services/blog-service }
+  notification-service: { build: ./services/notification-service }
+  search-service: { build: ./services/search-service }
+  audit-service: { build: ./services/audit-service }
+  admin-service: { build: ./services/admin-service }
