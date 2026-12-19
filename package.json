@@ -1,0 +1,13 @@
+{
+  "name": "mandir-vercel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix frontend install && npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.7.6",
+    "nodemailer": "^6.9.15"
+  }
+}

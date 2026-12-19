@@ -239,7 +239,7 @@ export function Home() {
       <h2 className="text-2xl text-maroon mb-4">{hi ? 'समाचार' : 'News'}</h2>
       <div className="grid md:grid-cols-3 gap-5">
         {homeNews.map((item) => <article key={item.img} className="overflow-hidden rounded-xl border border-gold/40 bg-white">
-          <img src={`/source-site/${item.img}`} alt={t(item.n)} loading="lazy" className="w-full h-48 object-cover" />
+          <img src={`/source-site/${item.img}`} alt={t(item.n)} loading="lazy" className="block h-auto w-full object-contain" />
           <div className="p-4"><h3 className="font-semibold text-maroon">{t(item.n)}</h3><p className="mt-2 text-sm">{t(item.d)}</p></div>
         </article>)}
       </div>

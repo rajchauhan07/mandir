@@ -567,7 +567,7 @@ export function AdditionalPage({ page }: { page: string }) {
     {page === 'terms' && <div className="mb-5"><LocalLink to="/privacy-policy">{lang === 'hi' ? 'गोपनीयता जानकारी' : 'Privacy information'}</LocalLink></div>}
     {page === 'news' && <div className="grid gap-5 md:grid-cols-3">
       {homeNews.map((item) => <article key={item.img} className="overflow-hidden rounded-xl border border-gold/40 bg-white">
-        <img src={`/source-site/${item.img}`} alt={t(item.n)} className="h-48 w-full object-cover" loading="lazy" />
+        <img src={`/source-site/${item.img}`} alt={t(item.n)} className="block h-auto w-full object-contain" loading="lazy" />
         <div className="p-4"><h2 className="font-semibold text-maroon">{t(item.n)}</h2><p className="mt-2 text-sm">{t(item.d)}</p></div>
       </article>)}
     </div>}
