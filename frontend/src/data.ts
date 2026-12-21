@@ -29,13 +29,13 @@ export const history: L = {
   hi: 'सन् 1683 में महामति श्री प्राणनाथ जी ने किलकिला नदी के किनारे आम्रकुंजों के बीच अपना डेरा बनाया। महाराजा छत्रसाल उन्हें पालकी में कंधा लगाकर चौपड़ा स्थान तक लाए, जहाँ आज चौपड़ा मंदिर है। यहीं छत्रसाल दंपत्ति ने अपने सद्गुरु में पूर्णब्रह्म के दर्शन किए।',
   en: 'In 1683 Mahamati Shri Prannath Ji camped among the mango groves on the Kilkila river. Maharaja Chhatrasal carried him in a palanquin, shoulder to shoulder, to Chopra, where the Chopra Mandir stands today. Here Chhatrasal and his queen saw the Supreme Being in their Sadguru.',
 }
-export const institutions: { n: L; d: L }[] = [
-  { n: { hi: 'श्री प्राणनाथ गौशाला', en: 'Shri Prannath Gaushala' }, d: { hi: '15-16 गायों की देखरेख मंदिर ट्रस्ट करता है।', en: 'The trust cares for 15–16 cows.' } },
-  { n: { hi: 'श्री प्राणनाथ वृद्धाश्रम', en: 'Shri Prannath Old-Age Home' }, d: { hi: 'वृद्ध महिला सुंदरसाथ यहाँ रहती हैं।', en: 'Elderly women Sundarsath live here, looked after by the trust.' } },
-  { n: { hi: 'श्री प्राणनाथ अस्पताल', en: 'Shri Prannath Hospital' }, d: { hi: 'मुफ़्त चिकित्सा और आयुर्वेदिक दवाइयाँ।', en: 'Free treatment and Ayurvedic medicines.' } },
-  { n: { hi: 'श्री कृष्ण निजानंद स्कूल', en: 'Shri Krishna Nijanand School' }, d: { hi: 'गरीब छात्र-छात्राओं को मुफ़्त शिक्षा। हमारे स्कूल में करीब 150 बच्चे पढ़ते हैं।', en: 'Free education for children from poor families. Around 150 children study here.' } },
-  { n: { hi: 'श्री प्राणनाथ बारहमासी भोजनालय', en: 'Shri Prannath Year-Round Dining Hall' }, d: { hi: 'सुबह चाय-नाश्ता, दोपहर का भोजन, शाम की चाय और रात्रि भोजन।', en: 'Tea and breakfast in the morning, lunch, evening tea and dinner.' } },
-  { n: { hi: 'श्री प्राणनाथ सार्वजनिक पुस्तकालय', en: 'Shri Prannath Public Library' }, d: { hi: 'पुस्तकालय में प्रणामी धर्म की पुस्तकें व अन्य साहित्य उपलब्ध हैं।', en: 'The library has books on Pranami Dharma and other literature.' } },
+export const institutions: { n: L; d: L; icon: 'cow' | 'home' | 'hospital' | 'school' | 'dining' | 'library' }[] = [
+  { n: { hi: 'श्री प्राणनाथ गौशाला', en: 'Shri Prannath Gaushala' }, d: { hi: '15-16 गायों की देखरेख मंदिर ट्रस्ट करता है।', en: 'The trust cares for 15–16 cows.' }, icon: 'cow' },
+  { n: { hi: 'श्री प्राणनाथ वृद्धाश्रम', en: 'Shri Prannath Old-Age Home' }, d: { hi: 'वृद्ध महिला सुंदरसाथ यहाँ रहती हैं।', en: 'Elderly women Sundarsath live here, looked after by the trust.' }, icon: 'home' },
+  { n: { hi: 'श्री प्राणनाथ अस्पताल', en: 'Shri Prannath Hospital' }, d: { hi: 'मुफ़्त चिकित्सा और आयुर्वेदिक दवाइयाँ।', en: 'Free treatment and Ayurvedic medicines.' }, icon: 'hospital' },
+  { n: { hi: 'श्री कृष्ण निजानंद स्कूल', en: 'Shri Krishna Nijanand School' }, d: { hi: 'गरीब छात्र-छात्राओं को मुफ़्त शिक्षा। हमारे स्कूल में करीब 150 बच्चे पढ़ते हैं।', en: 'Free education for children from poor families. Around 150 children study here.' }, icon: 'school' },
+  { n: { hi: 'श्री प्राणनाथ बारहमासी भोजनालय', en: 'Shri Prannath Year-Round Dining Hall' }, d: { hi: 'सुबह चाय-नाश्ता, दोपहर का भोजन, शाम की चाय और रात्रि भोजन।', en: 'Tea and breakfast in the morning, lunch, evening tea and dinner.' }, icon: 'dining' },
+  { n: { hi: 'श्री प्राणनाथ सार्वजनिक पुस्तकालय', en: 'Shri Prannath Public Library' }, d: { hi: 'पुस्तकालय में प्रणामी धर्म की पुस्तकें व अन्य साहित्य उपलब्ध हैं।', en: 'The library has books on Pranami Dharma and other literature.' }, icon: 'library' },
 ]
 export const homeTemples: { slug: string; n: L; img: string; d: L; details?: L[] }[] = [
   {

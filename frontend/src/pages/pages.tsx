@@ -9,6 +9,20 @@ const Wrap = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="max-w-4xl mx-auto px-4 pt-12"><h1 className="text-3xl md:text-4xl text-maroon mb-6">{title}</h1>{children}</section>
 )
 
+type InstitutionIconKind = 'cow' | 'home' | 'hospital' | 'school' | 'dining' | 'library'
+
+const InstitutionIcon = ({ kind }: { kind: InstitutionIconKind }) => {
+  const paths: Record<InstitutionIconKind, ReactNode> = {
+    cow: <><path d="M14 19h36l5 7-6 15H15l-6-15 5-7Z"/><path d="M19 18c0-7 4-11 10-11 7 0 11 4 11 11H19Z"/><path d="M17 12 9 8l2 11 8-2m25-5 8-4-2 11-8-2"/><path d="M22 34h6v15h-6V34Zm18 0h6v15h-6V34Z"/><circle cx="25" cy="24" r="2" fill="white"/><circle cx="35" cy="24" r="2" fill="white"/><path d="M24 29h12v5H24v-5Z" fill="white"/><path d="M50 25c7 1 9 6 8 12" fill="none" stroke="currentColor" strokeWidth="3"/></>,
+    home: <><path d="M7 30 32 9l25 21v25H7V30Z"/><path d="M22 55V38h20v17" fill="white"/><circle cx="32" cy="25" r="7" fill="white"/><path d="M25 30c2-3 12-3 14 0v7H25v-7Z" fill="white"/><path d="M12 23 32 6l20 17" fill="none" stroke="currentColor" strokeWidth="5"/><path d="M14 48h7M43 48h7" fill="none" stroke="white" strokeWidth="3"/></>,
+    hospital: <><rect x="8" y="8" width="48" height="48" rx="8"/><path d="M28 18h8v12h12v8H36v12h-8V38H16v-8h12V18Z" fill="white"/><path d="M20 8V3h24v5" fill="white"/></>,
+    school: <><path d="M4 24 32 10l28 14-28 14L4 24Z"/><path d="M12 31v17c11 8 29 8 40 0V31"/><path d="M56 24v15" fill="white"/><path d="M20 35h8v12h-8V35Zm16 0h8v12h-8V35Z" fill="white"/><circle cx="56" cy="43" r="3" fill="white"/></>,
+    dining: <><circle cx="32" cy="32" r="24"/><path d="M19 18v12m-6-12v12m12-12v12M13 24h12v8h-12v-8Zm6 8v19" fill="none" stroke="white" strokeWidth="4"/><path d="M43 18v40M43 18c9 4 9 20 0 24" fill="none" stroke="white" strokeWidth="4"/></>,
+    library: <><path d="M5 15c10-4 19-1 27 5v38c-8-6-17-9-27-5V15Z"/><path d="M59 15c-10-4-19-1-27 5v38c8-6 17-9 27-5V15Z"/><path d="M32 20v38" fill="none" stroke="white" strokeWidth="3"/><path d="M11 23c6-2 11-1 16 2M11 31c6-2 11-1 16 2M37 25c5-3 10-4 16-2M37 33c5-3 10-4 16-2" fill="none" stroke="white" strokeWidth="2"/></>,
+  }
+  return <svg viewBox="0 0 64 64" aria-hidden="true" className="h-12 w-12 shrink-0 fill-current">{paths[kind]}</svg>
+}
+
 const heroSlides = homeTemples.slice(0, 5)
 
 type DonationOption = {
@@ -81,26 +95,12 @@ export function Home() {
   const [heroSlide, setHeroSlide] = useState(0)
   const heroTouchStart = useRef<number | null>(null)
   const [selectedTemple, setSelectedTemple] = useState<(typeof homeTemples)[number] | null>(null)
-  const templeSlider = useRef<HTMLDivElement>(null)
   const templeDialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = templeDialog.current
     if (selectedTemple && dialog && !dialog.open) dialog.showModal()
     return () => { if (dialog?.open) dialog.close() }
   }, [selectedTemple])
-  function scrollTemples(direction: -1 | 1) {
-    const slider = templeSlider.current
-    const cards = slider ? Array.from(slider.children) : []
-    const firstCard = cards[0]
-    if (!slider || !firstCard) return
-    const gap = Number.parseFloat(window.getComputedStyle(slider).columnGap) || 0
-    const cardStep = firstCard.getBoundingClientRect().width + gap
-    const visibleCards = Math.max(1, Math.floor((slider.clientWidth + gap) / cardStep))
-    const currentIndex = Math.round(slider.scrollLeft / cardStep)
-    const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction * visibleCards))
-    const targetLeft = Math.min(targetIndex * cardStep, slider.scrollWidth - slider.clientWidth)
-    slider.scrollTo({ left: targetLeft, behavior: 'smooth' })
-  }
   function changeHeroSlide(direction: -1 | 1) {
     setHeroSlide((current) => (current + direction + heroSlides.length) % heroSlides.length)
   }
@@ -189,23 +189,19 @@ export function Home() {
     <section className="max-w-6xl mx-auto px-4 mt-14">
       <h2 className="text-2xl text-maroon mb-4">{hi ? 'श्री 108 प्राणनाथजी मंदिर ट्रस्ट की अन्य संस्थाएँ' : 'Other institutions of Shri 108 Prannathji Mandir Trust'}</h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {institutions.map((i, index) => <article key={i.n.en} className="border border-gold/50 rounded-lg p-4 bg-white">
-          {index === 0 && <img src="/source-site/gaushala.png" alt="" loading="lazy" className="h-14 w-14 object-contain mb-2" />}
+        {institutions.map((i) => <article key={i.n.en} className="border border-gold/50 rounded-lg p-4 bg-white">
+          <div className="mb-3 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-saffron/20 text-maroon">
+            <InstitutionIcon kind={i.icon} />
+          </div>
           <h3 className="text-lg text-maroon">{t(i.n)}</h3><p className="text-sm mt-1">{t(i.d)}</p>
         </article>)}
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-4 mt-14">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <h2 className="text-2xl text-maroon">{hi ? 'श्री 5 पद्मावतीपुरी धाम के मंदिर' : 'Temples of Shri 5 Padmavatipuri Dham'}</h2>
-        <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => scrollTemples(-1)} aria-label={hi ? 'पिछले मंदिर' : 'Previous temples'} className="h-10 w-10 rounded-full border border-maroon text-maroon hover:bg-maroon hover:text-white">‹</button>
-          <button type="button" onClick={() => scrollTemples(1)} aria-label={hi ? 'अगले मंदिर' : 'Next temples'} className="h-10 w-10 rounded-full border border-maroon text-maroon hover:bg-maroon hover:text-white">›</button>
-        </div>
-      </div>
-      <div ref={templeSlider} role="region" aria-label={hi ? 'मंदिर चित्र स्लाइडर' : 'Temple image slider'} tabIndex={0} className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-4">
-        {homeTemples.map((temple) => <article key={temple.n.en} className="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-gold/40 bg-white shadow-sm sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.875rem)]">
-          <img src={`/source-site/${temple.img}`} alt={t(temple.n)} loading="lazy" className="w-full h-56 object-cover" />
+      <h2 className="mb-4 text-2xl text-maroon">{hi ? 'श्री 5 पद्मावतीपुरी धाम के मंदिर' : 'Temples of Shri 5 Padmavatipuri Dham'}</h2>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {homeTemples.map((temple) => <article key={temple.n.en} className="overflow-hidden rounded-xl border border-gold/40 bg-white shadow-sm">
+          <img src={`/source-site/${temple.img}`} alt={t(temple.n)} loading="lazy" className="aspect-[4/3] w-full bg-ivory object-contain" />
           <div className="p-4">
             <h3 className="font-semibold text-maroon">{t(temple.n)}</h3>
             <button type="button" onClick={() => setSelectedTemple(temple)} className="mt-3 rounded-full bg-maroon px-4 py-2 text-sm text-white hover:bg-maroon/90">

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mandir-delta.vercel.app/sitemap.xml
